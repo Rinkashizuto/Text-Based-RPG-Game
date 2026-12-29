@@ -32,6 +32,3 @@ def shop(items):
     print('POTIONS')
     for i, potions in enumerate(items['potion'], start= 1):
         print(f'{i}.) {potions['name']:<30} {potions['desc']:<110} {potions['price']}')
-
-
-shop(items)
