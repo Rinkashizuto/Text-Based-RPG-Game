@@ -46,7 +46,7 @@ def shop(items):
             for i, potions in enumerate(items['potions'], start= 1):
                 print(f'{i}.) {potions['name']:<30} {potions['desc']:<110} {potions['price']}')
             select = int(input('What type of potions? (1-2) '))
-            if select - 1 >= len(items['swords']) or select - 1 < 0:
+            if select - 1 >= len(items['potions']) or select - 1 < 0:    
                 print('not from our shop bozo')
             else:
                 selected_item = items['potions'][select - 1]
