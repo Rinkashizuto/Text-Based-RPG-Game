@@ -1,3 +1,5 @@
+from characters import Players, selected_player
+
 items = {
 'swords':[
     {
@@ -11,7 +13,7 @@ items = {
     'desc': 'Weightier and deadlier than a shortsword, rewarding strong swings with brutal stopping power.'
     },
 ],
-'potion':[
+'potions':[
     {
     'name': 'Lesser Health Potion',
     'price': 30,
