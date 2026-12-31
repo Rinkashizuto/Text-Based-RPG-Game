@@ -15,11 +15,13 @@ items = {
     {
     'name': 'Lesser Health Potion',
     'price': 30,
+    'heal': 25,
     'desc': 'Tastes bitter and barely numbs the pain, but it will stop light bleeding long enough to keep fighting.'
     },
     {
     'name': 'Intermediate Health Potion',
     'price': 50,
+    'heal': 50,
     'desc': 'Warm to the touch and glowing faintly, this potent brew knits torn flesh back together mid-battle.'
     }
 ]}
@@ -32,3 +34,14 @@ def shop(items):
     print('POTIONS')
     for i, potions in enumerate(items['potion'], start= 1):
         print(f'{i}.) {potions['name']:<30} {potions['desc']:<110} {potions['price']}')
+
+
+def buy_item(player, item):
+    if player.gold < item["price"]:
+        print("You do not have enough gold.")
+        return False
+
+    player.gold -= item["price"]
+    player.inventory.append(item.copy())
+    print(f"Purchased {item['name']}. Gold: {player.gold}")
+    return True
